@@ -19,9 +19,17 @@
 
 export type Level = "A1" | "A2" | "B1";
 
+/** The languages taught here. Text is tagged with one of these, or "en". */
+export type TargetLang = "bs" | "tr";
+export type Lang = TargetLang | "en";
+
 export type Exercise =
-  /** Multiple choice. `bs` is an optional Bosnian sentence shown above the options (use ___ for a gap). */
-  | { t: "choice"; q: string; bs?: string; options: string[]; a: number; optLang?: "bs" | "en"; why?: string }
+  /**
+   * Multiple choice. `bs` is an optional Bosnian sentence shown above the options (use ___ for a gap).
+   * `optLang` is the language of the options; left out, they are in the language being taught.
+   * `audio` names a recorded clip played with the question.
+   */
+  | { t: "choice"; q: string; bs?: string; options: string[]; a: number; optLang?: Lang; why?: string; audio?: string }
   /** Type the missing word. `s` is a Bosnian sentence containing exactly one ___. `hint` is usually the dictionary form. */
   | { t: "fill"; s: string; a: string[]; hint?: string; en?: string; why?: string }
   /** Arrange word tiles into a Bosnian sentence. `a` is one pattern; its first expansion supplies the tiles. */
@@ -30,9 +38,14 @@ export type Exercise =
    * Type a full translation. `to` is the language the learner writes in.
    * `label` and `qLang` are for generated rewrite drills ("Put this sentence into the past tense").
    */
-  | { t: "translate"; to: "bs" | "en"; q: string; a: string[]; why?: string; label?: string; qLang?: "bs" | "en" }
-  /** Match pairs: [Bosnian, English]. 4-6 pairs. */
-  | { t: "match"; q?: string; pairs: [string, string][] };
+  | { t: "translate"; to: Lang; q: string; a: string[]; why?: string; label?: string; qLang?: Lang }
+  /** Match pairs: [the language being taught, English]. 4-6 pairs. */
+  | { t: "match"; q?: string; pairs: [string, string][] }
+  /**
+   * Listen to a clip and type what was said. `parts` cuts the answer into its stem and
+   * suffixes, [surface] or [surface, suffix id], so feedback can point at the piece that went wrong.
+   */
+  | { t: "listen"; q?: string; audio: string; a: string; parts?: ([string] | [string, string])[]; why?: string };
 
 export type Block =
   | { k: "h"; text: string }

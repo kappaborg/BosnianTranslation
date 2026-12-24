@@ -4,8 +4,9 @@ import { Download, Flame, Trash2, Upload } from "lucide-react";
 import Link from "next/link";
 import { useRef, useState } from "react";
 import { ALL_LESSONS, lessonHref, lessonKey, LEVELS, UNITS } from "@/content/course";
+import * as turkish from "@/content/turkish/course";
 import { WORD_COUNT } from "@/content/vocab";
-import { dayKey, dueWords, exportProgress, importProgress, learnedCount, resetProgress, setGoal, streak, useHydrated, useProgress } from "@/lib/progress";
+import { dayKey, dueWords, exportProgress, importProgress, learnedCount, resetProgress, setGoal, streak, trackedWords, useHydrated, useProgress } from "@/lib/progress";
 
 const GOALS = [20, 50, 100, 150];
 const WEEKS = 16;
@@ -23,8 +24,11 @@ export function ProgressDashboard() {
   const days = streak(progress);
   const lessonsDone = ALL_LESSONS.filter(({ lesson, unit }) => progress.done[lessonKey(lesson, unit.id)]).length;
   const upcoming = ALL_LESSONS.find(({ lesson, unit }) => !progress.done[lessonKey(lesson, unit.id)]);
-  const tracked = Object.keys(progress.srs).length;
+  const tracked = trackedWords(progress).length;
   const due = dueWords(progress).length;
+  const trLessonsDone = turkish.LESSONS.filter((lesson) => progress.done[turkish.lessonKey(lesson.id)]).length;
+  const trUpcoming = turkish.LESSONS.find((lesson) => !progress.done[turkish.lessonKey(lesson.id)]);
+  const trDue = dueWords(progress, "tr").length;
   const goalPct = Math.min(100, Math.round((today / progress.goal) * 100));
 
   // Activity grid: columns are weeks, rows are Monday to Sunday.
@@ -60,11 +64,11 @@ export function ProgressDashboard() {
           <p className="mt-2 text-4xl font-bold tabular-nums">{progress.xp.toLocaleString("en")}</p>
         </div>
         <div className="panel p-5">
-          <p className="text-muted">Lessons finished</p>
+          <p className="text-muted">Bosnian lessons finished</p>
           <p className="mt-2 text-4xl font-bold tabular-nums">{lessonsDone} <span className="text-lg font-medium text-muted">of {ALL_LESSONS.length}</span></p>
         </div>
         <div className="panel p-5">
-          <p className="text-muted">Words learned</p>
+          <p className="text-muted">Bosnian words learned</p>
           <p className="mt-2 text-4xl font-bold tabular-nums">{learnedCount(progress)} <span className="text-lg font-medium text-muted">of {WORD_COUNT}</span></p>
           <p className="mt-1 text-sm text-muted">{tracked} started{due ? `, ${due} due` : ""}</p>
         </div>
@@ -114,7 +118,7 @@ export function ProgressDashboard() {
       </section>
 
       <section>
-        <h2 className="text-2xl">The course</h2>
+        <h2 className="text-2xl">The Bosnian course</h2>
         <div className="mt-5 grid gap-4 lg:grid-cols-3">
           {LEVELS.map((level) => {
             const units = UNITS.filter((unit) => unit.level === level.id);
@@ -143,6 +147,23 @@ export function ProgressDashboard() {
             );
           })}
         </div>
+      </section>
+
+      <section data-course="tr">
+        <h2 className="text-2xl">The Turkish course</h2>
+        <div className="panel mt-5 flex flex-wrap items-center gap-x-10 gap-y-4 border-l-4 !border-l-lily p-5">
+          <p><span className="text-3xl font-bold tabular-nums">{trLessonsDone}</span> <span className="text-muted">of {turkish.LESSONS.length} lessons finished</span></p>
+          <p><span className="text-3xl font-bold tabular-nums">{learnedCount(progress, "tr")}</span> <span className="text-muted">of {turkish.WORDS.length} words learned</span></p>
+          <div className="ml-auto flex flex-wrap gap-3">
+            {trDue > 0 && <Link href="/turkish/vocabulary/review" className="btn btn-secondary">Review {trDue} {trDue === 1 ? "word" : "words"}</Link>}
+            {trUpcoming && (
+              <Link href={turkish.lessonHref(trUpcoming.id)} className="btn btn-secondary">
+                {trLessonsDone ? "Continue" : "Start"}: <span lang="tr" className="bs">{trUpcoming.trTitle}</span>
+              </Link>
+            )}
+          </div>
+        </div>
+        <p className="mt-3 text-sm text-muted">Points, the streak and the daily goal above count both courses together.</p>
       </section>
 
       <section className="max-w-3xl">

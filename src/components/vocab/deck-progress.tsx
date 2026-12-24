@@ -1,7 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { dueWords, useHydrated, useProgress } from "@/lib/progress";
+import { useCourse } from "@/components/course-context";
+import { dueWords, trackedWords, useHydrated, useProgress } from "@/lib/progress";
 
 /** "7 of 20 started" with a bar, for the deck list. */
 export function DeckProgress({ deckId, total }: { deckId: string; total: number }) {
@@ -18,16 +19,17 @@ export function DeckProgress({ deckId, total }: { deckId: string; total: number 
   );
 }
 
-/** The call to review, shown when words are due. */
-export function DueBanner() {
+/** The call to review, shown when words of this course are due. `start` says how to get the first words. */
+export function DueBanner({ start = "Start any deck below." }: { start?: string }) {
+  const course = useCourse();
   const progress = useProgress();
   const hydrated = useHydrated();
-  const due = hydrated ? dueWords(progress).length : 0;
-  const tracked = hydrated ? Object.keys(progress.srs).length : 0;
+  const due = hydrated ? dueWords(progress, course.id).length : 0;
+  const tracked = hydrated ? trackedWords(progress, course.id).length : 0;
   if (!tracked) {
     return (
       <p className="panel px-5 py-4 text-muted">
-        Start any deck below. Words you learn come back for review after 1, 2, 4, 8, 16 and 32 days, just before you would forget them.
+        {start} Words you learn come back for review after 1, 2, 4, 8, 16 and 32 days, just before you would forget them.
       </p>
     );
   }
@@ -40,7 +42,7 @@ export function DueBanner() {
           <>Nothing is due right now. You are tracking {tracked} {tracked === 1 ? "word" : "words"}.</>
         )}
       </p>
-      {due > 0 && <Link href="/vocabulary/review" className="btn btn-primary btn-sm">Review now</Link>}
+      {due > 0 && <Link href={`${course.base}/vocabulary/review`} className="btn btn-primary btn-sm">Review now</Link>}
     </div>
   );
 }

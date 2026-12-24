@@ -6,6 +6,7 @@ import { SentenceMachine } from "@/components/home/sentence-machine";
 import { LEVELS, UNITS } from "@/content/course";
 import { TOPICS } from "@/content/grammar";
 import { places } from "@/content/places";
+import { LESSONS as TURKISH_LESSONS } from "@/content/turkish/course";
 import { WORD_COUNT } from "@/content/vocab";
 import { NOUNS } from "@/lib/nouns";
 import { VERBS } from "@/lib/verbs";
@@ -85,6 +86,19 @@ export default function HomePage() {
             </div>
           ))}
         </div>
+      </section>
+
+      <section className="mx-auto mt-16 max-w-7xl px-4 sm:px-6" aria-label="Turkish course" data-course="tr">
+        <Link href="/turkish" className="panel group flex flex-wrap items-center gap-x-8 gap-y-4 border-l-4 !border-l-lily p-6 hover:border-river sm:p-7">
+          <span className="min-w-0 flex-1 basis-80">
+            <span lang="tr" className="bs text-lg italic text-muted">Türkçe de var.</span>
+            <span className="mt-1 block text-2xl font-bold tracking-tight group-hover:text-river-deep">There is a Turkish course here too</span>
+            <span className="mt-1.5 block text-muted">
+              {TURKISH_LESSONS.length} beginner lessons with recorded audio, and a suffix builder that shows vowel harmony at work. Your points and streak carry across both courses.
+            </span>
+          </span>
+          <span className="btn btn-secondary">Start Turkish <ArrowRight className="size-4" aria-hidden /></span>
+        </Link>
       </section>
 
       <section className="mx-auto mt-24 grid max-w-7xl gap-x-14 gap-y-8 px-4 sm:px-6 lg:grid-cols-2" aria-labelledby="grammar-h">

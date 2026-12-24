@@ -46,6 +46,20 @@
   color-scheme: dark;
 }
 
+/* The Turkish course keeps the whole design and swaps the lily yellow for terracotta, so the two can be told apart at a glance. */
+[data-course="tr"] {
+  --lily: #f0875a;
+  --lily-ink: #8f3b14;
+  --lily-tint: #fde5d8;
+  --marker: #f8b99b;
+}
+[data-theme="dark"] [data-course="tr"] {
+  --lily: #f59a72;
+  --lily-ink: #f59a72;
+  --lily-tint: #3b1d11;
+  --marker: #7d3717;
+}
+
 @theme inline {
   --color-canvas: var(--canvas);
   --color-surface: var(--surface);
@@ -108,7 +122,7 @@
 }
 
 @layer components {
-  /* Everything written in Bosnian is set in the serif. */
+  /* Everything written in the language being taught (Bosnian, or Turkish under /turkish) is set in the serif. */
   .bs {
     font-family: var(--font-serif);
     font-size: 1.06em;

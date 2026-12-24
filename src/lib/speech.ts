@@ -5,15 +5,17 @@
  * Serbian voices are accepted too (the three standards are mutually intelligible
  * and share pronunciation closely enough for a learner). With no such voice
  * installed, the listen buttons hide rather than mispronounce with an English voice.
+ * Turkish only ever uses a Turkish voice.
  */
 import { useSyncExternalStore } from "react";
+import type { TargetLang } from "./types";
 
-const PREFERRED = ["bs", "hr", "sr"];
+const PREFERRED: Record<TargetLang, string[]> = { bs: ["bs", "hr", "sr"], tr: ["tr"] };
 
-function findVoice(): SpeechSynthesisVoice | null {
+function findVoice(target: TargetLang): SpeechSynthesisVoice | null {
   if (typeof window === "undefined" || !("speechSynthesis" in window)) return null;
   const voices = window.speechSynthesis.getVoices();
-  for (const lang of PREFERRED) {
+  for (const lang of PREFERRED[target]) {
     const hit = voices.find((voice) => voice.lang.toLowerCase().startsWith(lang));
     if (hit) return hit;
   }
@@ -26,12 +28,12 @@ function subscribe(onChange: () => void) {
   return () => window.speechSynthesis.removeEventListener("voiceschanged", onChange);
 }
 
-export function useCanSpeak(): boolean {
-  return useSyncExternalStore(subscribe, () => findVoice() !== null, () => false);
+export function useCanSpeak(lang: TargetLang = "bs"): boolean {
+  return useSyncExternalStore(subscribe, () => findVoice(lang) !== null, () => false);
 }
 
-export function speak(text: string, rate = 0.85) {
-  const voice = findVoice();
+export function speak(text: string, lang: TargetLang = "bs", rate = 0.85) {
+  const voice = findVoice(lang);
   if (!voice) return;
   const clean = text.replace(/[*_{}]/g, "").replace(/___/g, " ");
   window.speechSynthesis.cancel();

@@ -5,11 +5,15 @@
  *   npm run check:content                 # everything
  *   npm run check:content -- past-tense   # only files whose path contains "past-tense"
  */
-import { readdirSync, statSync } from "node:fs";
+import { existsSync, readdirSync, statSync } from "node:fs";
 import { join, relative } from "node:path";
 import { pathToFileURL } from "node:url";
 import { expandPattern, normalize, tokens } from "../src/lib/text";
 import { NOUN_BY_NOM } from "../src/lib/nouns";
+import { LESSONS, UNITS } from "../src/content/turkish/course";
+import { STEMS, SUFFIXES } from "../src/content/turkish/morphology";
+import { PARAGRAPHS } from "../src/content/turkish/typing";
+import { attach } from "../src/lib/turkish/morphology";
 import { getVerb } from "../src/lib/verbs";
 
 const root = join(import.meta.dirname, "..", "src", "content");
@@ -17,9 +21,13 @@ const filters = process.argv.slice(2);
 const problems: string[] = [];
 const counts = { topics: 0, exercises: 0, decks: 0, words: 0, dialogues: 0, phrases: 0 };
 
+/** The Turkish course has its own shapes and rules; checkTurkish() below covers it. */
+const turkishRoot = join(root, "turkish");
+
 function walk(dir: string): string[] {
   return readdirSync(dir).flatMap((name) => {
     const full = join(dir, name);
+    if (full === turkishRoot) return [];
     if (statSync(full).isDirectory()) return walk(full);
     return /\.ts$/.test(name) && name !== "index.ts" && name !== "course.ts" ? [full] : [];
   });
@@ -91,7 +99,7 @@ function checkExercise(where: string, ex: Any) {
       break;
     }
     case "translate": {
-      if (ex.to !== "bs" && ex.to !== "en") problems.push(`${where}: translate needs to: "bs" | "en"`);
+      if (ex.to !== "bs" && ex.to !== "tr" && ex.to !== "en") problems.push(`${where}: translate needs to: "bs" | "tr" | "en"`);
       if (typeof ex.q !== "string" || !ex.q) problems.push(`${where}: translate needs a prompt`);
       if (!Array.isArray(ex.a) || !ex.a.length) problems.push(`${where}: translate needs answers`);
       else (ex.a as unknown[]).forEach((a) => checkPattern(where, a));
@@ -104,6 +112,13 @@ function checkExercise(where: string, ex: Any) {
         if (new Set(pairs.map((p) => p[0])).size !== pairs.length) problems.push(`${where}: duplicate left side in match`);
         if (new Set(pairs.map((p) => p[1])).size !== pairs.length) problems.push(`${where}: duplicate right side in match`);
       }
+      break;
+    }
+    case "listen": {
+      if (typeof ex.a !== "string" || !ex.a) problems.push(`${where}: listen needs an answer`);
+      if (typeof ex.audio !== "string" || !ex.audio) problems.push(`${where}: listen needs an audio clip`);
+      const parts = ex.parts as string[][] | undefined;
+      if (parts && parts.map((part) => part[0]).join("") !== ex.a) problems.push(`${where}: parts do not spell "${String(ex.a)}"`);
       break;
     }
     default:
@@ -197,9 +212,93 @@ for (const full of files) {
   }
 }
 
+/**
+ * The Turkish course: every lesson has its words, dialogue and exercises, every
+ * clip named exists on disk in both formats and speeds, and every word that is
+ * cut into suffixes is what the suffix engine itself produces.
+ */
+function checkTurkish(): string {
+  const file = "content/turkish";
+  const tr = { lessons: 0, words: 0, clips: 0 };
+  const suffixIds = new Set(SUFFIXES.map((suffix) => suffix.id));
+  const unitIds = new Set(UNITS.map((unit) => unit.id));
+  const audioDir = join(root, "..", "..", "public", "audio", "tr");
+
+  const clip = (where: string, name: string) => {
+    tr.clips++;
+    if (!name) return problems.push(`${where}: missing audio clip name`);
+    for (const ending of [".webm", ".m4a", ".slow.webm", ".slow.m4a"]) {
+      if (!existsSync(join(audioDir, name + ending))) problems.push(`${where}: public/audio/tr/${name}${ending} does not exist`);
+    }
+  };
+
+  for (const lesson of LESSONS) {
+    tr.lessons++;
+    const where = `${file}/lessons.ts [${lesson.id}]`;
+    claim("turkish lesson", lesson.id, where);
+    if (!unitIds.has(lesson.unit)) problems.push(`${where}: unit "${lesson.unit}" is not in course.ts`);
+    if (!lesson.title || !lesson.trTitle) problems.push(`${where}: missing title`);
+
+    const words = lesson.words;
+    tr.words += words.length;
+    if (words.length < 4) problems.push(`${where}: only ${words.length} words (the practice needs four to choose between)`);
+    for (const key of ["id", "tr", "en"] as const) {
+      const values = words.map((word) => word[key]);
+      if (values.some((value) => !value)) problems.push(`${where}: a word is missing ${key}`);
+      if (new Set(values).size !== values.length) problems.push(`${where}: two words share the same ${key}`);
+    }
+    words.forEach((word) => clip(`${where} word "${word.tr}"`, word.audio));
+
+    const lines = lesson.dialogue;
+    if (lines.length < 2) problems.push(`${where}: dialogue is very short`);
+    lines.forEach((line, i) => {
+      if (!line.who || !line.tr || !line.en) problems.push(`${where} line ${i + 1}: needs who, tr and en`);
+      clip(`${where} line ${i + 1}`, line.audio);
+    });
+
+    lesson.exercises.forEach((ex, i) => {
+      const at = `${where} ex ${i + 1}`;
+      checkExercise(at, ex);
+      if ("audio" in ex && ex.audio !== undefined) clip(at, ex.audio);
+      if (ex.t === "match") {
+        for (const [left] of ex.pairs) if (!words.some((word) => word.tr === left)) problems.push(`${at}: "${left}" is not one of the lesson's words`);
+      }
+      if (ex.t === "listen" && ex.parts) {
+        const [[stem], ...rest] = ex.parts;
+        const ids = rest.map((part) => part[1] ?? "");
+        const unknown = ids.find((id) => !suffixIds.has(id));
+        if (unknown !== undefined) return problems.push(`${at}: suffix "${unknown}" is not in morphology.ts`);
+        // The stem is written as it appears in the word (gid, not git), so the engine should rebuild the same pieces.
+        try {
+          const built = attach(stem, ids, SUFFIXES);
+          const made = [built.stem, ...built.suffixes.map((suffix) => suffix.surface)].join("-");
+          const written = ex.parts.map((part) => part[0]).join("-");
+          if (made !== written) problems.push(`${at}: written as ${written}, but the suffix engine builds ${made}`);
+        } catch (err) {
+          problems.push(`${at}: ${(err as Error).message}`);
+        }
+      }
+    });
+  }
+
+  for (const unit of UNITS) {
+    if (!LESSONS.some((lesson) => lesson.unit === unit.id)) problems.push(`${file}/course.ts [${unit.id}]: unit has no lessons`);
+    if (!PARAGRAPHS.some((paragraph) => paragraph.unit === unit.id)) problems.push(`${file}/typing.ts: no paragraph for unit ${unit.id}`);
+  }
+  if (new Set(STEMS.map((stem) => stem.surface)).size !== STEMS.length) problems.push(`${file}/morphology.ts: a stem is listed twice`);
+  for (const paragraph of PARAGRAPHS) {
+    const sentences = (text: string) => (text.match(/[^.!?]+[.!?]+\s*|[^.!?]+$/g) ?? []).length;
+    if (sentences(paragraph.text) !== sentences(paragraph.en)) problems.push(`${file}/typing.ts [${paragraph.id}]: Turkish and English have different numbers of sentences`);
+  }
+  return `Turkish: ${tr.lessons} lessons, ${tr.words} words, ${tr.clips} audio clips checked`;
+}
+
+const turkishSummary = !filters.length || filters.some((x) => "turkish".includes(x) || x.includes("turkish")) ? checkTurkish() : null;
+
 console.log(
   `${files.length} files: ${counts.topics} grammar topics, ${counts.exercises} exercises, ${counts.decks} decks (${counts.words} words), ${counts.dialogues} dialogues, ${counts.phrases} phrases`,
 );
+if (turkishSummary) console.log(turkishSummary);
 if (problems.length) {
   console.error(`\n${problems.length} problem(s):\n` + problems.map((p) => `  - ${p}`).join("\n"));
   process.exit(1);

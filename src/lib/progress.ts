@@ -5,6 +5,7 @@
  * The shape is versioned so it can later be synced to a backend.
  */
 import { useSyncExternalStore } from "react";
+import type { TargetLang } from "./types";
 
 export interface SrsCard {
   /** Leitner box 1-6. */
@@ -170,14 +171,32 @@ export function streak(state: ProgressState, now = new Date()): number {
   return count;
 }
 
-export function dueWords(state: ProgressState, now = Date.now()): string[] {
+/**
+ * Both courses share one store, so points, the streak and the daily goal count
+ * together. Turkish lessons and words are kept apart by a "tr:" prefix on their keys.
+ */
+export function inCourse(key: string, course: TargetLang): boolean {
+  return key.startsWith("tr:") === (course === "tr");
+}
+
+/** The words a learner has started in one course. */
+export function trackedWords(state: ProgressState, course: TargetLang = "bs"): string[] {
+  return Object.keys(state.srs).filter((id) => inCourse(id, course));
+}
+
+/** Whether anything in one course has been finished. */
+export function hasStarted(state: ProgressState, course: TargetLang = "bs"): boolean {
+  return Object.keys(state.done).some((key) => inCourse(key, course));
+}
+
+export function dueWords(state: ProgressState, course: TargetLang = "bs", now = Date.now()): string[] {
   return Object.entries(state.srs)
-    .filter(([, card]) => card.due <= now)
+    .filter(([id, card]) => inCourse(id, course) && card.due <= now)
     .sort((a, b) => a[1].due - b[1].due)
     .map(([id]) => id);
 }
 
 /** A word counts as learned from box 3 up (it has survived at least two spaced reviews). */
-export function learnedCount(state: ProgressState): number {
-  return Object.values(state.srs).filter((card) => card.box >= 3).length;
+export function learnedCount(state: ProgressState, course: TargetLang = "bs"): number {
+  return Object.entries(state.srs).filter(([id, card]) => inCourse(id, course) && card.box >= 3).length;
 }

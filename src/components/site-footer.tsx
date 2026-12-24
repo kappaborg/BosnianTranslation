@@ -3,7 +3,7 @@ import { SITE } from "@/lib/site";
 
 const COLUMNS = [
   {
-    title: "Learn",
+    title: "Bosnian",
     links: [
       { href: "/learn", label: "Course" },
       { href: "/grammar", label: "Grammar lessons" },
@@ -21,6 +21,15 @@ const COLUMNS = [
     ],
   },
   {
+    title: "Turkish",
+    links: [
+      { href: "/turkish/learn", label: "Course" },
+      { href: "/turkish/grammar", label: "Suffix builder" },
+      { href: "/turkish/vocabulary", label: "Vocabulary" },
+      { href: "/turkish/typing", label: "Typing practice" },
+    ],
+  },
+  {
     title: "More",
     links: [
       { href: "/teach", label: "For teachers" },
@@ -35,11 +44,11 @@ export function SiteFooter() {
   return (
     <footer className="no-print mt-24 bg-surface">
       <div className="kilim" aria-hidden />
-      <div className="mx-auto grid max-w-7xl gap-10 px-4 py-12 sm:px-6 md:grid-cols-[1.4fr_repeat(3,1fr)]">
+      <div className="mx-auto grid max-w-7xl gap-10 px-4 py-12 sm:px-6 sm:grid-cols-2 lg:grid-cols-[1.4fr_repeat(4,1fr)]">
         <div>
           <p className="bs text-2xl font-semibold">{SITE.name}</p>
           <p className="mt-3 max-w-xs text-[0.9675rem] text-muted">
-            A free Bosnian course for learners and teachers. Your progress is saved in this browser; no account needed.
+            Free Bosnian and Turkish courses for learners and teachers. Your progress is saved in this browser; no account needed.
           </p>
           <p lang="bs" className="bs mt-4 italic text-muted">Sretno s učenjem!</p>
         </div>

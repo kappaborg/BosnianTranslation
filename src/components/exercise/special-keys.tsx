@@ -1,10 +1,9 @@
 "use client";
 
 import type { RefObject } from "react";
+import { useCourse } from "@/components/course-context";
 
-const LETTERS = ["č", "ć", "đ", "š", "ž"];
-
-/** Buttons that type the five Bosnian letters missing from most keyboards. */
+/** Buttons that type the letters of the course's language that most keyboards lack. */
 export function SpecialKeys({
   target,
   onInsert,
@@ -12,6 +11,7 @@ export function SpecialKeys({
   target: RefObject<HTMLInputElement | HTMLTextAreaElement | null>;
   onInsert: (value: string) => void;
 }) {
+  const course = useCourse();
   const insert = (letter: string) => {
     const el = target.current;
     if (!el) return;
@@ -25,14 +25,15 @@ export function SpecialKeys({
     });
   };
   return (
-    <div className="flex flex-wrap items-center gap-1.5" role="group" aria-label="Bosnian letters">
-      {LETTERS.map((letter) => (
+    <div className="flex flex-wrap items-center gap-1.5" role="group" aria-label={`${course.language} letters`}>
+      {course.letters.map((letter) => (
         <button
           key={letter}
           type="button"
           // Keep focus in the text field while tapping a letter.
           onMouseDown={(event) => event.preventDefault()}
           onClick={() => insert(letter)}
+          lang={course.id}
           className="bs size-10 rounded-lg border border-line bg-surface text-lg font-medium hover:border-river hover:text-river-deep"
           aria-label={`Type ${letter}`}
         >

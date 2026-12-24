@@ -3,11 +3,13 @@
 import { ArrowRight, Check, RotateCcw, X } from "lucide-react";
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { ClipButton } from "@/components/clip-button";
+import { useCourse } from "@/components/course-context";
 import { Bs, Prose } from "@/components/markup";
 import { SpeakButton } from "@/components/speak-button";
 import { recordSession } from "@/lib/progress";
 import type { Exercise } from "@/lib/types";
-import { type Answer, ExerciseView, modelOf, promptOf } from "./views";
+import { type Answer, ExerciseView, modelOf, promptOf, revealOf } from "./views";
 
 interface Item {
   ex: Exercise;
@@ -35,6 +37,7 @@ const XP_PER_ANSWER = 10;
 const XP_FINISH = 10;
 
 export function ExerciseSession({ exercises, sessionKey, title, exit, next, onRestart, onFirstAnswer }: Props) {
+  const course = useCourse();
   const [queue, setQueue] = useState<Item[]>(() => exercises.map((ex, id) => ({ ex, retry: false, id })));
   const [pos, setPos] = useState(0);
   const [answer, setAnswer] = useState<Answer | null>(null);
@@ -110,8 +113,8 @@ export function ExerciseSession({ exercises, sessionKey, title, exit, next, onRe
     const pct = total ? Math.round((correct / total) * 100) : 0;
     return (
       <section className="panel anim-pop mx-auto max-w-2xl p-6 sm:p-10" aria-live="polite">
-        <p lang="bs" className="bs text-4xl font-semibold sm:text-5xl">
-          {pct === 100 ? "Savršeno!" : pct >= 70 ? "Bravo!" : "Samo naprijed!"}
+        <p lang={course.id} className="bs text-4xl font-semibold sm:text-5xl">
+          {pct === 100 ? course.say.perfect : pct >= 70 ? course.say.good : course.say.keepGoing}
         </p>
         <p className="mt-2 text-muted">
           {pct === 100 ? "Perfect: every answer right first time." : pct >= 70 ? "Well done." : "Keep going. The ones you missed are listed below."}
@@ -134,13 +137,13 @@ export function ExerciseSession({ exercises, sessionKey, title, exit, next, onRe
             <h3 className="font-semibold">Worth another look</h3>
             <ul className="mt-3 divide-y divide-line border-y border-line">
               {missed.map((result, index) => {
-                const prompt = promptOf(result.ex);
-                const model = modelOf(result.ex);
+                const prompt = promptOf(result.ex, course.id);
+                const model = modelOf(result.ex, course.id);
                 return (
                   <li key={index} className="py-3">
-                    <p className="text-sm text-muted">{prompt.lang === "bs" ? <span lang="bs" className="bs">{prompt.text}</span> : prompt.text}</p>
+                    <p className="text-sm text-muted">{prompt.lang !== "en" ? <span lang={prompt.lang} className="bs">{prompt.text}</span> : prompt.text}</p>
                     <p className="mt-0.5 font-medium">
-                      {model.lang === "bs" ? <span lang="bs" className="bs text-lg">{model.text}</span> : model.text}
+                      {model.lang !== "en" ? <span lang={model.lang} className="bs text-lg">{model.text}</span> : model.text}
                     </p>
                   </li>
                 );
@@ -166,6 +169,8 @@ export function ExerciseSession({ exercises, sessionKey, title, exit, next, onRe
 
   if (!item) return null;
   const why = "why" in item.ex ? item.ex.why : undefined;
+  // A recorded clip beats the browser's voice when the exercise has one.
+  const clip = "audio" in item.ex ? item.ex.audio : undefined;
 
   return (
     <section ref={rootRef} className="mx-auto max-w-2xl scroll-mt-24" aria-label={title}>
@@ -184,10 +189,7 @@ export function ExerciseSession({ exercises, sessionKey, title, exit, next, onRe
           <button
             type="button"
             className="mt-4 text-sm text-muted underline underline-offset-4 hover:text-ink"
-            onClick={() => {
-              const model = modelOf(item.ex);
-              onAnswer({ ok: false, model: model.text, modelLang: model.lang });
-            }}
+            onClick={() => onAnswer(revealOf(item.ex, course.id))}
           >
             Show me the answer
           </button>
@@ -205,27 +207,40 @@ export function ExerciseSession({ exercises, sessionKey, title, exit, next, onRe
             </span>
             <div className="min-w-0 flex-1">
               <p className="text-lg font-semibold">
-                <span lang="bs" className="bs">{answer.ok ? "Tačno!" : "Nije tačno."}</span>{" "}
+                <span lang={course.id} className="bs">{answer.ok ? course.say.correct : course.say.wrong}</span>{" "}
                 <span className="text-base font-normal text-muted">{answer.ok ? "Correct" : "Not quite"}</span>
               </p>
               {answer.note === "diacritics" && (
-                <p className="mt-1">Accepted, but watch the letters č, ć, đ, š, ž:</p>
+                <p className="mt-1">Accepted, but watch the letters {course.letters.join(", ")}:</p>
               )}
               {answer.note === "typo" && <p className="mt-1">Accepted with a small typo. Model answer:</p>}
               {(!answer.ok || answer.note) && answer.model && (
                 <p className="mt-1 flex items-center gap-1">
                   {!answer.note && <span className="text-muted">Answer:</span>}
-                  {answer.modelLang === "bs" ? (
+                  {answer.modelLang !== "en" ? (
                     <>
-                      <Bs className="text-xl font-semibold">{answer.model}</Bs>
-                      <SpeakButton text={answer.model} />
+                      <Bs lang={answer.modelLang} className="text-xl font-semibold">{answer.model}</Bs>
+                      {clip ? <ClipButton clip={clip} label={answer.model} /> : <SpeakButton text={answer.model} />}
                     </>
                   ) : (
                     <span className="font-semibold">{answer.model}</span>
                   )}
                 </p>
               )}
-              {why && <p className="mt-2 text-[0.9675rem]"><Prose>{why}</Prose></p>}
+              {answer.parts && answer.parts.length > 1 && (
+                <p className="mt-3 flex flex-wrap items-start gap-x-1.5 gap-y-2" aria-label="The word, piece by piece">
+                  {answer.parts.map((part, index) => (
+                    <span key={index} className="flex flex-col items-center">
+                      <span lang={course.id} className={`bs rounded-md px-1.5 text-lg font-semibold ${part.ok ? "bg-surface" : "bg-madder text-surface"}`}>
+                        {index > 0 && "-"}{part.text}
+                      </span>
+                      {part.label && <span className="mt-0.5 text-xs text-muted">{part.label}</span>}
+                    </span>
+                  ))}
+                </p>
+              )}
+              {answer.tip && <p className="mt-2 text-[0.9675rem]">{answer.tip}</p>}
+              {why && <p className="mt-2 text-[0.9675rem]"><Prose lang={course.id}>{why}</Prose></p>}
             </div>
           </div>
           <div className="mt-4 flex justify-end">

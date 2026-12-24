@@ -3,13 +3,13 @@
 import { ArrowRight } from "lucide-react";
 import Link from "next/link";
 import { ALL_LESSONS, lessonHref, lessonKey } from "@/content/course";
-import { dueWords, useHydrated, useProgress } from "@/lib/progress";
+import { dueWords, hasStarted, useHydrated, useProgress } from "@/lib/progress";
 
 /** The primary call to action: start, or carry on from the first unfinished lesson. */
 export function ContinueButton() {
   const progress = useProgress();
   const hydrated = useHydrated();
-  const started = hydrated && Object.keys(progress.done).length > 0;
+  const started = hydrated && hasStarted(progress);
   const upcoming = ALL_LESSONS.find(({ lesson, unit }) => !progress.done[lessonKey(lesson, unit.id)]) ?? ALL_LESSONS[0];
   const due = hydrated ? dueWords(progress).length : 0;
 

@@ -1,4 +1,5 @@
 /** Text utilities: answer patterns, normalisation and answer checking. */
+import type { Lang } from "./types";
 
 const DIACRITICS: Record<string, string> = {
   č: "c", ć: "c", đ: "dj", š: "s", ž: "z",
@@ -9,10 +10,19 @@ export function stripDiacritics(s: string): string {
   return s.replace(/[čćđšžČĆĐŠŽ]/g, (ch) => DIACRITICS[ch] ?? ch);
 }
 
-/** Lowercase, drop punctuation, collapse whitespace. */
-export function normalize(s: string): string {
-  return s
-    .toLowerCase()
+const TURKISH_LETTERS: Record<string, string> = { ç: "c", ğ: "g", ı: "i", ö: "o", ş: "s", ü: "u" };
+
+/** Turkish letters reduced to their closest plain ones. Takes lowercase text. */
+export function stripTurkish(s: string): string {
+  return s.replace(/[çğıöşü]/g, (ch) => TURKISH_LETTERS[ch] ?? ch);
+}
+
+/**
+ * Lowercase, drop punctuation, collapse whitespace. Turkish needs its own
+ * lowercasing: capital I is ı and capital İ is i.
+ */
+export function normalize(s: string, lang?: Lang): string {
+  return (lang === "tr" ? s.toLocaleLowerCase("tr") : s.toLowerCase())
     .replace(/[’‘`]/g, "'")
     .replace(/[.,!?;:"“”„()\[\]…–—]/g, " ")
     .replace(/\s+/g, " ")
@@ -105,9 +115,10 @@ export type Verdict =
  * Bosnian: exact match after normalisation; a match that only differs by
  * missing diacritics is accepted with a note. No typo tolerance, because one
  * letter is usually the whole grammar point (radim / radiš).
+ * Turkish: the same, with ç ğ ı ö ş ü as the letters that may be missing.
  * English: contractions are equalised and one small typo is forgiven in longer answers.
  */
-export function checkAnswer(input: string, patterns: string[], lang: "bs" | "en"): Verdict {
+export function checkAnswer(input: string, patterns: string[], lang: Lang): Verdict {
   const accepted = patterns.flatMap(expandPattern);
   const model = accepted[0] ?? "";
   if (lang === "en") {
@@ -126,13 +137,14 @@ export function checkAnswer(input: string, patterns: string[], lang: "bs" | "en"
     }
     return { ok: false, model };
   }
-  const given = normalize(input);
+  const given = normalize(input, lang);
   if (!given) return { ok: false, model };
-  const targets = accepted.map(normalize);
+  const targets = accepted.map((a) => normalize(a, lang));
   const exact = targets.indexOf(given);
   if (exact !== -1) return { ok: true, model: accepted[exact] };
-  const bare = stripDiacritics(given);
-  const hit = accepted.find((a) => stripDiacritics(normalize(a)) === bare);
+  const strip = lang === "tr" ? stripTurkish : stripDiacritics;
+  const bare = strip(given);
+  const hit = accepted.find((a) => strip(normalize(a, lang)) === bare);
   if (hit) return { ok: true, note: "diacritics", model: hit };
   return { ok: false, model };
 }

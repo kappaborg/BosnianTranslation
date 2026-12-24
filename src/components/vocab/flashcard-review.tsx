@@ -3,12 +3,42 @@
 import { Check, RotateCcw, X } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import { ClipButton } from "@/components/clip-button";
+import { useCourse } from "@/components/course-context";
 import { SpeakButton } from "@/components/speak-button";
 import { findWord } from "@/content/vocab";
-import { dueWords, reviewWord, useHydrated, useProgress } from "@/lib/progress";
+import { dueWords, reviewWord, trackedWords, useHydrated, useProgress } from "@/lib/progress";
 
-/** Spaced-repetition review: recall the word, turn the card, say honestly whether you knew it. */
+/** One side-by-side card: English on the front, the language being learned on the back. */
+export interface ReviewCard {
+  /** Where the word comes from: a deck or a lesson. */
+  group: string;
+  en: string;
+  word: string;
+  note?: string;
+  /** An example sentence and its translation. */
+  ex?: [string, string];
+  /** A recorded clip; without one the browser's voice reads the word. */
+  audio?: string;
+}
+
+function bosnianCard(id: string): ReviewCard | undefined {
+  const found = findWord(id);
+  return found && { group: found.deck.title, en: found.word.en, word: found.word.bs, note: found.word.note, ex: found.word.ex };
+}
+
+/** The review of the Bosnian decks. */
 export function FlashcardReview() {
+  return <CardReview find={bosnianCard} />;
+}
+
+/**
+ * Spaced-repetition review: recall the word, turn the card, say honestly whether you knew it.
+ * Reviews the words of the course it is rendered in; `find` turns a stored id into a card.
+ */
+export function CardReview({ find }: { find: (id: string) => ReviewCard | undefined }) {
+  const course = useCourse();
+  const vocabulary = `${course.base}/vocabulary`;
   const progress = useProgress();
   const hydrated = useHydrated();
   const [queue, setQueue] = useState<string[] | null>(null);
@@ -17,7 +47,7 @@ export function FlashcardReview() {
   const [tally, setTally] = useState({ known: 0, missed: 0 });
 
   // Freeze the queue the first time progress is readable, so answering does not reshuffle it.
-  if (hydrated && queue === null) setQueue(dueWords(progress).filter((id) => findWord(id)).slice(0, 30));
+  if (hydrated && queue === null) setQueue(dueWords(progress, course.id).filter((id) => find(id)).slice(0, 30));
 
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
@@ -34,16 +64,16 @@ export function FlashcardReview() {
   if (!hydrated || queue === null) return <div className="panel h-64 animate-pulse" aria-busy />;
 
   if (queue.length === 0) {
-    const tracked = Object.keys(progress.srs).length;
+    const tracked = trackedWords(progress, course.id).length;
     return (
       <div className="panel p-8 text-center">
-        <p lang="bs" className="bs text-3xl font-semibold">{tracked ? "Sve je urađeno." : "Još nema riječi."}</p>
+        <p lang={course.id} className="bs text-3xl font-semibold">{tracked ? course.say.allDone : course.say.noWords}</p>
         <p className="mx-auto mt-3 max-w-md text-muted">
           {tracked
             ? "No words are due right now. Words you missed come back in ten minutes; the rest return over the coming days. Learn some new ones in the meantime."
-            : "You have not learned any words yet. Start a deck and its words will show up here when they are due."}
+            : "You have not learned any words yet. The words you learn will show up here when they are due."}
         </p>
-        <Link href="/vocabulary" className="btn btn-primary mt-6">Choose a deck</Link>
+        <Link href={tracked ? vocabulary : `${course.base}/learn`} className="btn btn-primary mt-6">{tracked ? "See the words" : "Start the course"}</Link>
       </div>
     );
   }
@@ -51,7 +81,7 @@ export function FlashcardReview() {
   if (index >= queue.length) {
     return (
       <div className="panel anim-pop p-8 text-center">
-        <p lang="bs" className="bs text-4xl font-semibold">Bravo!</p>
+        <p lang={course.id} className="bs text-4xl font-semibold">{course.say.good}</p>
         <p className="mt-3 text-lg text-muted">
           {queue.length} {queue.length === 1 ? "word" : "words"} reviewed: {tally.known} remembered, {tally.missed} to see again soon.
         </p>
@@ -68,14 +98,14 @@ export function FlashcardReview() {
           >
             <RotateCcw className="size-4" aria-hidden /> Check for more
           </button>
-          <Link href="/vocabulary" className="btn btn-secondary">All decks</Link>
+          <Link href={vocabulary} className="btn btn-secondary">All words</Link>
         </div>
       </div>
     );
   }
 
   const id = queue[index];
-  const { deck, word } = findWord(id)!;
+  const card = find(id)!;
   const box = progress.srs[id]?.box ?? 1;
   const answer = (known: boolean) => {
     reviewWord(id, known);
@@ -94,23 +124,23 @@ export function FlashcardReview() {
       </div>
 
       <div key={id} className="panel anim-pop min-h-72 p-7 sm:p-9">
-        <p className="text-sm text-muted">{deck.title} · box {box} of 6</p>
-        <p className="mt-6 text-3xl font-semibold sm:text-4xl">{word.en}</p>
+        <p className="text-sm text-muted">{card.group} · box {box} of 6</p>
+        <p className="mt-6 text-3xl font-semibold sm:text-4xl">{card.en}</p>
         {!flipped ? (
           <button type="button" className="btn btn-secondary mt-8" onClick={() => setFlipped(true)} autoFocus>
-            Show the Bosnian
+            Show the {course.language}
           </button>
         ) : (
           <div className="anim-pop mt-6 border-t border-line pt-6">
             <div className="flex items-start gap-2">
-              <p lang="bs" className="bs flex-1 text-4xl font-semibold text-river-deep sm:text-5xl">{word.bs}</p>
-              <SpeakButton text={word.bs} />
+              <p lang={course.id} className="bs flex-1 text-4xl font-semibold text-river-deep sm:text-5xl">{card.word}</p>
+              {card.audio ? <ClipButton clip={card.audio} label={card.word} autoPlay /> : <SpeakButton text={card.word} />}
             </div>
-            {word.note && <p className="mt-2 text-[0.9675rem] text-muted">{word.note}</p>}
-            {word.ex && (
+            {card.note && <p className="mt-2 text-[0.9675rem] text-muted">{card.note}</p>}
+            {card.ex && (
               <div className="mt-5 border-l-[3px] border-lily pl-4">
-                <p lang="bs" className="bs text-xl">{word.ex[0]}</p>
-                <p className="text-muted">{word.ex[1]}</p>
+                <p lang={course.id} className="bs text-xl">{card.ex[0]}</p>
+                <p className="text-muted">{card.ex[1]}</p>
               </div>
             )}
           </div>
@@ -127,7 +157,7 @@ export function FlashcardReview() {
           </button>
         </div>
       )}
-      {!flipped && <p className="mt-4 text-center text-sm text-muted">Say the Bosnian word out loud, then turn the card.</p>}
+      {!flipped && <p className="mt-4 text-center text-sm text-muted">Say the {course.language} word out loud, then turn the card.</p>}
     </div>
   );
 }

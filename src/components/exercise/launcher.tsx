@@ -14,6 +14,7 @@ export function PracticeLauncher({
   exit,
   next,
   blurb,
+  onFirstAnswer,
 }: {
   exercises: Exercise[];
   sessionKey: string;
@@ -21,6 +22,8 @@ export function PracticeLauncher({
   exit: { href: string; label: string };
   next?: { href: string; label: string };
   blurb?: string;
+  /** Passed on to the session: called once per question with the first-try result. */
+  onFirstAnswer?: (ex: Exercise, ok: boolean) => void;
 }) {
   const [run, setRun] = useState(0);
   if (run > 0) {
@@ -33,6 +36,7 @@ export function PracticeLauncher({
         exit={exit}
         next={next}
         onRestart={() => setRun((n) => n + 1)}
+        onFirstAnswer={onFirstAnswer}
       />
     );
   }
