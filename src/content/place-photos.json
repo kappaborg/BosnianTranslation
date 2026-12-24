@@ -1,0 +1,935 @@
+{
+  "bascarsija/1": {
+    "width": 1500,
+    "height": 1000,
+    "files": {
+      "avif": [
+        {
+          "w": 480,
+          "src": "/images/places/bascarsija/1-480.d6b83174.avif"
+        },
+        {
+          "w": 800,
+          "src": "/images/places/bascarsija/1-800.a7fc976f.avif"
+        },
+        {
+          "w": 1200,
+          "src": "/images/places/bascarsija/1-1200.f378ce14.avif"
+        },
+        {
+          "w": 1500,
+          "src": "/images/places/bascarsija/1-1500.991a306a.avif"
+        }
+      ],
+      "webp": [
+        {
+          "w": 480,
+          "src": "/images/places/bascarsija/1-480.7aee2702.webp"
+        },
+        {
+          "w": 800,
+          "src": "/images/places/bascarsija/1-800.d9f32ae8.webp"
+        },
+        {
+          "w": 1200,
+          "src": "/images/places/bascarsija/1-1200.1b3d14ec.webp"
+        },
+        {
+          "w": 1500,
+          "src": "/images/places/bascarsija/1-1500.fd27a095.webp"
+        }
+      ]
+    },
+    "preview": "data:image/webp;base64,UklGRqYAAABXRUJQVlA4IJoAAACQBACdASoUAA0APu1iqU2ppaQiMAgBMB2JbACdMoR4MQYAeNl12NB7DT+Q6gAA/H0aKbfuvEzZpcjdXLNxoNNXKl2NuNfsGDp1GuDSq2v2hDl1ixp2oFb1mQVIob0tPAiwVXBvd7pyC1tucgeuspOYXFDhl+9VD2hDJ1E0+y95RE/5QWFamLkCotfNRId5c4lLEdBmBbyKQAAA"
+  },
+  "bascarsija/2": {
+    "width": 735,
+    "height": 450,
+    "files": {
+      "avif": [
+        {
+          "w": 480,
+          "src": "/images/places/bascarsija/2-480.bb17c09b.avif"
+        },
+        {
+          "w": 735,
+          "src": "/images/places/bascarsija/2-735.ebb695c8.avif"
+        }
+      ],
+      "webp": [
+        {
+          "w": 480,
+          "src": "/images/places/bascarsija/2-480.898bac79.webp"
+        },
+        {
+          "w": 735,
+          "src": "/images/places/bascarsija/2-735.00ecf8a1.webp"
+        }
+      ]
+    },
+    "preview": "data:image/webp;base64,UklGRo4AAABXRUJQVlA4IIIAAAAwBACdASoUAAwAPu1iqU2ppaOiMAgBMB2JQBOmUABOxXeKNgKuqpEzKAAA/oP/mlYZ0x1AUeQaMyuNq6jA9jgZhWnSBhyfnXeynSCIn/4gdTVzQ4ofPWWmGt0xm3erSex98bEDYeXIhoJQa0HZ+9Hf83WJlueBw/XaXuojquvDAAAA"
+  },
+  "bascarsija/3": {
+    "width": 2266,
+    "height": 1275,
+    "files": {
+      "avif": [
+        {
+          "w": 480,
+          "src": "/images/places/bascarsija/3-480.03919c88.avif"
+        },
+        {
+          "w": 800,
+          "src": "/images/places/bascarsija/3-800.06e447e7.avif"
+        },
+        {
+          "w": 1200,
+          "src": "/images/places/bascarsija/3-1200.8f480654.avif"
+        },
+        {
+          "w": 1600,
+          "src": "/images/places/bascarsija/3-1600.ce73f5ea.avif"
+        }
+      ],
+      "webp": [
+        {
+          "w": 480,
+          "src": "/images/places/bascarsija/3-480.fe9c6fff.webp"
+        },
+        {
+          "w": 800,
+          "src": "/images/places/bascarsija/3-800.2ec939a1.webp"
+        },
+        {
+          "w": 1200,
+          "src": "/images/places/bascarsija/3-1200.5fd63423.webp"
+        },
+        {
+          "w": 1600,
+          "src": "/images/places/bascarsija/3-1600.b8b122d5.webp"
+        }
+      ]
+    },
+    "preview": "data:image/webp;base64,UklGRogAAABXRUJQVlA4IHwAAABQBACdASoUAAsAPu1iqU2ppaOiMAgBMB2JZQCdMoADKw9ht/ookt3cwFgAAP6tvdX7OtUpkoEYM569ZJ1UtoZNehM6Ta8Klcq4j3vo6rkpm2J97kfh0HuovNG9eZsM1qy4FaIwEaD4Szi9BIM3ffUGSHApc5YKUpL9BAAA"
+  },
+  "bascarsija/4": {
+    "width": 810,
+    "height": 537,
+    "files": {
+      "avif": [
+        {
+          "w": 480,
+          "src": "/images/places/bascarsija/4-480.6e305f1f.avif"
+        },
+        {
+          "w": 800,
+          "src": "/images/places/bascarsija/4-800.5385b608.avif"
+        },
+        {
+          "w": 810,
+          "src": "/images/places/bascarsija/4-810.30b28ad3.avif"
+        }
+      ],
+      "webp": [
+        {
+          "w": 480,
+          "src": "/images/places/bascarsija/4-480.238ce72b.webp"
+        },
+        {
+          "w": 800,
+          "src": "/images/places/bascarsija/4-800.e011be5c.webp"
+        },
+        {
+          "w": 810,
+          "src": "/images/places/bascarsija/4-810.f0b35acc.webp"
+        }
+      ]
+    },
+    "preview": "data:image/webp;base64,UklGRngAAABXRUJQVlA4IGwAAABwAwCdASoUAA0APu1iqU2ppaOiMAgBMB2JaQAASVouXuQ0tcgA/l/5mUzOoHEAkDGQatUPT4T2nOnG4NslmNlGY8qRvZX0KVYEG3WwDUqRJ/L7blfynm85C4OUmdaerJmMZVx+G7f7onknwAA="
+  },
+  "blagaj/1": {
+    "width": 1920,
+    "height": 1080,
+    "files": {
+      "avif": [
+        {
+          "w": 480,
+          "src": "/images/places/blagaj/1-480.2e84df19.avif"
+        },
+        {
+          "w": 800,
+          "src": "/images/places/blagaj/1-800.74658511.avif"
+        },
+        {
+          "w": 1200,
+          "src": "/images/places/blagaj/1-1200.e5e5743b.avif"
+        },
+        {
+          "w": 1600,
+          "src": "/images/places/blagaj/1-1600.425bb43a.avif"
+        }
+      ],
+      "webp": [
+        {
+          "w": 480,
+          "src": "/images/places/blagaj/1-480.81cd36f1.webp"
+        },
+        {
+          "w": 800,
+          "src": "/images/places/blagaj/1-800.7ee0cc59.webp"
+        },
+        {
+          "w": 1200,
+          "src": "/images/places/blagaj/1-1200.c58eede0.webp"
+        },
+        {
+          "w": 1600,
+          "src": "/images/places/blagaj/1-1600.d2d51ae3.webp"
+        }
+      ]
+    },
+    "preview": "data:image/webp;base64,UklGRpoAAABXRUJQVlA4II4AAABQBACdASoUAAsAPu1iqU2ppaOiMAgBMB2JagCdMoADfyeBpKbVW0MJgtlAAP7V4zXqrvotLTHh+w9CWswwsF9ErO4IHBs8zI/7ZK0zKW+nvWR8Zk9wpQ44f9CxHedzNJo/IALZuUPlqdy50shRAdlPXW96rT0evQtgKMFOjBarx6L6uNLJng6utLcSAAAA"
+  },
+  "blagaj/2": {
+    "width": 1000,
+    "height": 563,
+    "files": {
+      "avif": [
+        {
+          "w": 480,
+          "src": "/images/places/blagaj/2-480.e85b5a9b.avif"
+        },
+        {
+          "w": 800,
+          "src": "/images/places/blagaj/2-800.1e33e087.avif"
+        },
+        {
+          "w": 1000,
+          "src": "/images/places/blagaj/2-1000.25f2253c.avif"
+        }
+      ],
+      "webp": [
+        {
+          "w": 480,
+          "src": "/images/places/blagaj/2-480.6bf0d3e1.webp"
+        },
+        {
+          "w": 800,
+          "src": "/images/places/blagaj/2-800.ff34cadd.webp"
+        },
+        {
+          "w": 1000,
+          "src": "/images/places/blagaj/2-1000.7d575837.webp"
+        }
+      ]
+    },
+    "preview": "data:image/webp;base64,UklGRo4AAABXRUJQVlA4IIIAAABQBACdASoUAAsAPu1iqU2ppaOiMAgBMB2JbACdMoADKcHIPiCKaT41coZAAPp81/wY7umknho952/xKu1+PeL1J2SEBTH5Pwowp/uuE1yxo1g1+Qo84E53XQgcQ4ZJ3DYoAzmOA8wPCSB7hSB4/km/Q8ZLYUbEHFGxB2HHs9S0AAAA"
+  },
+  "blagaj/3": {
+    "width": 1024,
+    "height": 683,
+    "files": {
+      "avif": [
+        {
+          "w": 480,
+          "src": "/images/places/blagaj/3-480.7a267214.avif"
+        },
+        {
+          "w": 800,
+          "src": "/images/places/blagaj/3-800.b1c9cd24.avif"
+        },
+        {
+          "w": 1024,
+          "src": "/images/places/blagaj/3-1024.03c09fae.avif"
+        }
+      ],
+      "webp": [
+        {
+          "w": 480,
+          "src": "/images/places/blagaj/3-480.791c9087.webp"
+        },
+        {
+          "w": 800,
+          "src": "/images/places/blagaj/3-800.2caf245c.webp"
+        },
+        {
+          "w": 1024,
+          "src": "/images/places/blagaj/3-1024.1e75ef71.webp"
+        }
+      ]
+    },
+    "preview": "data:image/webp;base64,UklGRpQAAABXRUJQVlA4IIgAAABwBACdASoUAA0APu1iqU2ppaOiMAgBMB2JZgCdMoMrZEYr0nKzGXrhjxxtgAD3SQbMHfgLIoW3wdFifFLP5VHmAKDu3CO8Evanj98xlBuiLdb99F5PUtnpYO0rmB9exokq41W8YiPE+93VtZfrOAxDTspC35MKE5fdkSF2O1+KOATl6g8kgAAA"
+  },
+  "blagaj/4": {
+    "width": 1500,
+    "height": 1000,
+    "files": {
+      "avif": [
+        {
+          "w": 480,
+          "src": "/images/places/blagaj/4-480.f06a72b3.avif"
+        },
+        {
+          "w": 800,
+          "src": "/images/places/blagaj/4-800.3916f57f.avif"
+        },
+        {
+          "w": 1200,
+          "src": "/images/places/blagaj/4-1200.8a203d6c.avif"
+        },
+        {
+          "w": 1500,
+          "src": "/images/places/blagaj/4-1500.1e3546a7.avif"
+        }
+      ],
+      "webp": [
+        {
+          "w": 480,
+          "src": "/images/places/blagaj/4-480.2ef15729.webp"
+        },
+        {
+          "w": 800,
+          "src": "/images/places/blagaj/4-800.669582d4.webp"
+        },
+        {
+          "w": 1200,
+          "src": "/images/places/blagaj/4-1200.c9e6ab1e.webp"
+        },
+        {
+          "w": 1500,
+          "src": "/images/places/blagaj/4-1500.e63623ed.webp"
+        }
+      ]
+    },
+    "preview": "data:image/webp;base64,UklGRroAAABXRUJQVlA4IK4AAABwBACdASoUAA0APu1iqU2ppaOiMAgBMB2JbACdMoKBLb/4BmlYczmA8vjGAADNk+XTL42gYYrySD/G7YzAXKrbOWhBci2YanVG5fi609RI82PdNgQGost0y1qNB5sObk/Pe3yJ3kYNi0/y5FcKYQRcFbxB48QNh+XDvMZV8lAMPmKasH+/L4g/MaUIKVhu9cT1PT9ZISSrP4dzxkbvUo2C/2FUT9Lgr1pK4GPEIAA="
+  },
+  "jajce/1": {
+    "width": 1920,
+    "height": 1080,
+    "files": {
+      "avif": [
+        {
+          "w": 480,
+          "src": "/images/places/jajce/1-480.aaad042f.avif"
+        },
+        {
+          "w": 800,
+          "src": "/images/places/jajce/1-800.1796398b.avif"
+        },
+        {
+          "w": 1200,
+          "src": "/images/places/jajce/1-1200.9f93713a.avif"
+        },
+        {
+          "w": 1600,
+          "src": "/images/places/jajce/1-1600.a164fc2a.avif"
+        }
+      ],
+      "webp": [
+        {
+          "w": 480,
+          "src": "/images/places/jajce/1-480.07d84f88.webp"
+        },
+        {
+          "w": 800,
+          "src": "/images/places/jajce/1-800.a7e70d5a.webp"
+        },
+        {
+          "w": 1200,
+          "src": "/images/places/jajce/1-1200.d55ec070.webp"
+        },
+        {
+          "w": 1600,
+          "src": "/images/places/jajce/1-1600.79fc0666.webp"
+        }
+      ]
+    },
+    "preview": "data:image/webp;base64,UklGRoQAAABXRUJQVlA4IHgAAAAwBACdASoUAAsAPu1iqU2ppaOiMAgBMB2JZAAAXFoJBZK+2YXbicYc/4AA/qEkdhJ5s03uxKb34UwNhKe/h9iPRpLlsm18pN++Q15ojixNRp0A2pHXRip9vtfGdxeWLJeNQP05bhZ74PKjP5Lx9WIWMU1smc+rIAA="
+  },
+  "jajce/2": {
+    "width": 1611,
+    "height": 1100,
+    "files": {
+      "avif": [
+        {
+          "w": 480,
+          "src": "/images/places/jajce/2-480.b5f039a9.avif"
+        },
+        {
+          "w": 800,
+          "src": "/images/places/jajce/2-800.92c59859.avif"
+        },
+        {
+          "w": 1200,
+          "src": "/images/places/jajce/2-1200.f9fb5d65.avif"
+        },
+        {
+          "w": 1600,
+          "src": "/images/places/jajce/2-1600.b822c6ba.avif"
+        }
+      ],
+      "webp": [
+        {
+          "w": 480,
+          "src": "/images/places/jajce/2-480.903f382e.webp"
+        },
+        {
+          "w": 800,
+          "src": "/images/places/jajce/2-800.dc7199ec.webp"
+        },
+        {
+          "w": 1200,
+          "src": "/images/places/jajce/2-1200.2c700b33.webp"
+        },
+        {
+          "w": 1600,
+          "src": "/images/places/jajce/2-1600.a6e0dea4.webp"
+        }
+      ]
+    },
+    "preview": "data:image/webp;base64,UklGRpgAAABXRUJQVlA4IIwAAABQBACdASoUAA4APu1iqU2ppaOiMAgBMB2JYgCdABZ1x7YyKPt7WokdcizkAP5BHbJfFqKNeX6QhmvIJNGztFGGuFXiAPXZAG9GxWPZ8JlM+OPslQwAO5Vs7GcMvS9EjajiX4BzWhAx8k0DBh9X8ucHvflHsmh75W4m1dIusNs3nT0zhgxQ2Nyr4kAAAA=="
+  },
+  "jajce/3": {
+    "width": 2048,
+    "height": 1385,
+    "files": {
+      "avif": [
+        {
+          "w": 480,
+          "src": "/images/places/jajce/3-480.6e971a63.avif"
+        },
+        {
+          "w": 800,
+          "src": "/images/places/jajce/3-800.f09c7e0d.avif"
+        },
+        {
+          "w": 1200,
+          "src": "/images/places/jajce/3-1200.07bcf6eb.avif"
+        },
+        {
+          "w": 1600,
+          "src": "/images/places/jajce/3-1600.7ab00f32.avif"
+        }
+      ],
+      "webp": [
+        {
+          "w": 480,
+          "src": "/images/places/jajce/3-480.2cecd73c.webp"
+        },
+        {
+          "w": 800,
+          "src": "/images/places/jajce/3-800.37394b67.webp"
+        },
+        {
+          "w": 1200,
+          "src": "/images/places/jajce/3-1200.0ae43482.webp"
+        },
+        {
+          "w": 1600,
+          "src": "/images/places/jajce/3-1600.76cae3ff.webp"
+        }
+      ]
+    },
+    "preview": "data:image/webp;base64,UklGRooAAABXRUJQVlA4IH4AAAAQBACdASoUAA4APu1iqU2ppaOiMAgBMB2JYwCdMoACLjnH2fHgSCvYAAD+6DQQp9r7Xp4eiRjKS8HV2UX8b0D1jMopK0d4BFwPcU8qLh3cmR/7ybks4NtpWPKoHzW7vrvrX7+skHyczUXyFmxh45KN6thFfMTGZLW72XQAAAA="
+  },
+  "jajce/4": {
+    "width": 1024,
+    "height": 653,
+    "files": {
+      "avif": [
+        {
+          "w": 480,
+          "src": "/images/places/jajce/4-480.39e819a4.avif"
+        },
+        {
+          "w": 800,
+          "src": "/images/places/jajce/4-800.c87e13f6.avif"
+        },
+        {
+          "w": 1024,
+          "src": "/images/places/jajce/4-1024.4b58939b.avif"
+        }
+      ],
+      "webp": [
+        {
+          "w": 480,
+          "src": "/images/places/jajce/4-480.4feaa738.webp"
+        },
+        {
+          "w": 800,
+          "src": "/images/places/jajce/4-800.d63827f0.webp"
+        },
+        {
+          "w": 1024,
+          "src": "/images/places/jajce/4-1024.a40a7b9b.webp"
+        }
+      ]
+    },
+    "preview": "data:image/webp;base64,UklGRpIAAABXRUJQVlA4IIYAAADwAwCdASoUAA0APu1iqU2ppaOiMAgBMB2JagC7IExDBA+UOTbPO0NgAPJlCadLgBpAF+z8bRJ0oSLEl31VFwV2qTu+0aCUdERMOsuF3kPJka3LbCJmXePN5TFcYjCv5KqQS9mcoN4NGw141mz7898zumHT7uT0Slb+LplPxdCepekqJgAAAA=="
+  },
+  "mostar/1": {
+    "width": 2048,
+    "height": 1281,
+    "files": {
+      "avif": [
+        {
+          "w": 480,
+          "src": "/images/places/mostar/1-480.0579f416.avif"
+        },
+        {
+          "w": 800,
+          "src": "/images/places/mostar/1-800.29bba90c.avif"
+        },
+        {
+          "w": 1200,
+          "src": "/images/places/mostar/1-1200.bfcf4054.avif"
+        },
+        {
+          "w": 1600,
+          "src": "/images/places/mostar/1-1600.b429bde3.avif"
+        }
+      ],
+      "webp": [
+        {
+          "w": 480,
+          "src": "/images/places/mostar/1-480.8c0d1533.webp"
+        },
+        {
+          "w": 800,
+          "src": "/images/places/mostar/1-800.62009a53.webp"
+        },
+        {
+          "w": 1200,
+          "src": "/images/places/mostar/1-1200.0908d5ae.webp"
+        },
+        {
+          "w": 1600,
+          "src": "/images/places/mostar/1-1600.ebaa6458.webp"
+        }
+      ]
+    },
+    "preview": "data:image/webp;base64,UklGRoAAAABXRUJQVlA4IHQAAACwAwCdASoUAA0APu1iqU2ppaOiMAgBMB2JYgC1CExDAK4AEdApQAD+8MdbRkze2MmOf/acPjA+IlzmSIZ0M7imyhhjDKa7SCxRDgTQ2gA5hJo7VgB14t1twx4gAJT4ENjuLL4B/j4kJB8EVnS1a8WQQJIAAA=="
+  },
+  "mostar/3": {
+    "width": 1920,
+    "height": 1080,
+    "files": {
+      "avif": [
+        {
+          "w": 480,
+          "src": "/images/places/mostar/3-480.a38a56aa.avif"
+        },
+        {
+          "w": 800,
+          "src": "/images/places/mostar/3-800.80aae9a5.avif"
+        },
+        {
+          "w": 1200,
+          "src": "/images/places/mostar/3-1200.f4ded947.avif"
+        },
+        {
+          "w": 1600,
+          "src": "/images/places/mostar/3-1600.dbd13ccb.avif"
+        }
+      ],
+      "webp": [
+        {
+          "w": 480,
+          "src": "/images/places/mostar/3-480.e123a1b5.webp"
+        },
+        {
+          "w": 800,
+          "src": "/images/places/mostar/3-800.b6d190b0.webp"
+        },
+        {
+          "w": 1200,
+          "src": "/images/places/mostar/3-1200.30fa3fc6.webp"
+        },
+        {
+          "w": 1600,
+          "src": "/images/places/mostar/3-1600.8c666c5f.webp"
+        }
+      ]
+    },
+    "preview": "data:image/webp;base64,UklGRoIAAABXRUJQVlA4IHYAAADwAwCdASoUAAsAPu1iqU2ppaOiMAgBMB2JQBUegx9LNgOuvGGFOmEAAPZHqQnffdEm8BzQEFUG6xlysMkg8a49RMSo0PdyywBvWq6JCVUMkUpnTFmp7aBKQp13A8Zx84pCcHWsdlhOz6do6NTNwsY3X3UnQAAA"
+  },
+  "mostar/4": {
+    "width": 1920,
+    "height": 1200,
+    "files": {
+      "avif": [
+        {
+          "w": 480,
+          "src": "/images/places/mostar/4-480.89826b6a.avif"
+        },
+        {
+          "w": 800,
+          "src": "/images/places/mostar/4-800.dee8b851.avif"
+        },
+        {
+          "w": 1200,
+          "src": "/images/places/mostar/4-1200.c0478c18.avif"
+        },
+        {
+          "w": 1600,
+          "src": "/images/places/mostar/4-1600.79298245.avif"
+        }
+      ],
+      "webp": [
+        {
+          "w": 480,
+          "src": "/images/places/mostar/4-480.a75d6a2c.webp"
+        },
+        {
+          "w": 800,
+          "src": "/images/places/mostar/4-800.3a643905.webp"
+        },
+        {
+          "w": 1200,
+          "src": "/images/places/mostar/4-1200.b771d1d0.webp"
+        },
+        {
+          "w": 1600,
+          "src": "/images/places/mostar/4-1600.bae78e08.webp"
+        }
+      ]
+    },
+    "preview": "data:image/webp;base64,UklGRpgAAABXRUJQVlA4IIwAAACwBACdASoUAA0APu1iqU2ppaQiMAgBMB2JagCdMoMjkn/AfHhr/nwhx0FcucsAAP4m9xbqh+Ndzomg1VihS9yfMw8ujYfatcL20pB+kpI0kxQPus430i9+kmTLtiRsJdFxEExlHNQJfjBeVxk/GTiBIZlpshvpgtc81/cdHkQMgg9Ud/Vmlyo4zyr0AA=="
+  },
+  "travnik/1": {
+    "width": 1920,
+    "height": 1280,
+    "files": {
+      "avif": [
+        {
+          "w": 480,
+          "src": "/images/places/travnik/1-480.020f41d7.avif"
+        },
+        {
+          "w": 800,
+          "src": "/images/places/travnik/1-800.e7848c7b.avif"
+        },
+        {
+          "w": 1200,
+          "src": "/images/places/travnik/1-1200.5342c47e.avif"
+        },
+        {
+          "w": 1600,
+          "src": "/images/places/travnik/1-1600.7d8d19ca.avif"
+        }
+      ],
+      "webp": [
+        {
+          "w": 480,
+          "src": "/images/places/travnik/1-480.f93bf1ca.webp"
+        },
+        {
+          "w": 800,
+          "src": "/images/places/travnik/1-800.7cee114e.webp"
+        },
+        {
+          "w": 1200,
+          "src": "/images/places/travnik/1-1200.cb3bffd5.webp"
+        },
+        {
+          "w": 1600,
+          "src": "/images/places/travnik/1-1600.698384ee.webp"
+        }
+      ]
+    },
+    "preview": "data:image/webp;base64,UklGRnQAAABXRUJQVlA4IGgAAADQAwCdASoUAA0APu1iqU2ppaOiMAgBMB2JQBbZBAqGnickNWEZugAA/jLxX5ze3bf/tvV3TEWN4YbNMe4ITwDb+C+WiRo/6kAk60HsUsEHZVi1kQZKTNMxUbe13+PEoRDttV1LNZVUAA=="
+  },
+  "travnik/2": {
+    "width": 1180,
+    "height": 732,
+    "files": {
+      "avif": [
+        {
+          "w": 480,
+          "src": "/images/places/travnik/2-480.da286f1c.avif"
+        },
+        {
+          "w": 800,
+          "src": "/images/places/travnik/2-800.13eca4ef.avif"
+        },
+        {
+          "w": 1180,
+          "src": "/images/places/travnik/2-1180.999956f5.avif"
+        }
+      ],
+      "webp": [
+        {
+          "w": 480,
+          "src": "/images/places/travnik/2-480.60f4e990.webp"
+        },
+        {
+          "w": 800,
+          "src": "/images/places/travnik/2-800.621fa73b.webp"
+        },
+        {
+          "w": 1180,
+          "src": "/images/places/travnik/2-1180.406e0295.webp"
+        }
+      ]
+    },
+    "preview": "data:image/webp;base64,UklGRmoAAABXRUJQVlA4IF4AAADQAwCdASoUAAwAPu1iqU2ppaOiMAgBMB2JYwDDNBq9UWDqP7w7boAA/nw8sYy+sIM7VrjU6qq8nkHVhACWc27S0uUGcMpFoMG2OauEnRfuFC244cyJDW/gwO3LZAAA"
+  },
+  "travnik/3": {
+    "width": 1650,
+    "height": 1074,
+    "files": {
+      "avif": [
+        {
+          "w": 480,
+          "src": "/images/places/travnik/3-480.73c2eedc.avif"
+        },
+        {
+          "w": 800,
+          "src": "/images/places/travnik/3-800.91a1ece1.avif"
+        },
+        {
+          "w": 1200,
+          "src": "/images/places/travnik/3-1200.1c5f1e67.avif"
+        },
+        {
+          "w": 1600,
+          "src": "/images/places/travnik/3-1600.b87bb286.avif"
+        }
+      ],
+      "webp": [
+        {
+          "w": 480,
+          "src": "/images/places/travnik/3-480.b5017da6.webp"
+        },
+        {
+          "w": 800,
+          "src": "/images/places/travnik/3-800.188e2273.webp"
+        },
+        {
+          "w": 1200,
+          "src": "/images/places/travnik/3-1200.64dcfe49.webp"
+        },
+        {
+          "w": 1600,
+          "src": "/images/places/travnik/3-1600.565fb895.webp"
+        }
+      ]
+    },
+    "preview": "data:image/webp;base64,UklGRpwAAABXRUJQVlA4IJAAAADwAwCdASoUAA0APu1iqU2ppaQiMAgBMB2JYgC06CHREM7egs4R8DWAAP3wc2CwnqZjfbAQvn7NzSfBNgs2SFw6pBEDvCjQ6+Y152JFBLcn78lOKxe2zLAtSlGYQF6hqcTP8n8awAF03jn7ctCIzIwDNBvlvzNWe1nss1D2yFVAzEYCf5riOVMWLeJg6QURAAA="
+  },
+  "travnik/4": {
+    "width": 1772,
+    "height": 1181,
+    "files": {
+      "avif": [
+        {
+          "w": 480,
+          "src": "/images/places/travnik/4-480.44e21b53.avif"
+        },
+        {
+          "w": 800,
+          "src": "/images/places/travnik/4-800.066a420b.avif"
+        },
+        {
+          "w": 1200,
+          "src": "/images/places/travnik/4-1200.bbc344e4.avif"
+        },
+        {
+          "w": 1600,
+          "src": "/images/places/travnik/4-1600.4869c29a.avif"
+        }
+      ],
+      "webp": [
+        {
+          "w": 480,
+          "src": "/images/places/travnik/4-480.8f51f5a1.webp"
+        },
+        {
+          "w": 800,
+          "src": "/images/places/travnik/4-800.2f594cb6.webp"
+        },
+        {
+          "w": 1200,
+          "src": "/images/places/travnik/4-1200.4d092299.webp"
+        },
+        {
+          "w": 1600,
+          "src": "/images/places/travnik/4-1600.0ada1f25.webp"
+        }
+      ]
+    },
+    "preview": "data:image/webp;base64,UklGRoAAAABXRUJQVlA4IHQAAADwAwCdASoUAA0APu1iqU2ppaOiMAgBMB2JaACdAB6tbIpLPbQ8yjIAAP7WGfMpR8yfahyamqOp05Q+fsB5xIqC7tK0zPUQieYQvuwqD6BxNvDjStFJBS5n9+lfOAr4IHktK1DLhL86Oc04Q2xKVHm7kaAAAA=="
+  },
+  "vrelo-bosne/1": {
+    "width": 1920,
+    "height": 1082,
+    "files": {
+      "avif": [
+        {
+          "w": 480,
+          "src": "/images/places/vrelo-bosne/1-480.09a62299.avif"
+        },
+        {
+          "w": 800,
+          "src": "/images/places/vrelo-bosne/1-800.5fde316c.avif"
+        },
+        {
+          "w": 1200,
+          "src": "/images/places/vrelo-bosne/1-1200.8ede01d0.avif"
+        },
+        {
+          "w": 1600,
+          "src": "/images/places/vrelo-bosne/1-1600.bcf13e2d.avif"
+        }
+      ],
+      "webp": [
+        {
+          "w": 480,
+          "src": "/images/places/vrelo-bosne/1-480.b666c3b6.webp"
+        },
+        {
+          "w": 800,
+          "src": "/images/places/vrelo-bosne/1-800.da449965.webp"
+        },
+        {
+          "w": 1200,
+          "src": "/images/places/vrelo-bosne/1-1200.22f57659.webp"
+        },
+        {
+          "w": 1600,
+          "src": "/images/places/vrelo-bosne/1-1600.52d84119.webp"
+        }
+      ]
+    },
+    "preview": "data:image/webp;base64,UklGRoAAAABXRUJQVlA4IHQAAADQAwCdASoUAAsAPu1iqU2ppaOiMAgBMB2JZgCsACLrGf4kPYYk4AAA/sGEEAscn91W99Vy9l3K519P4oVubgEGB3LJG7c6CvHhc8ypnq0T5IMQFBbqUykEc1T++yo1AGfw/aobOPyf7qit9ETIgsABZQAAAA=="
+  },
+  "vrelo-bosne/2": {
+    "width": 1920,
+    "height": 1280,
+    "files": {
+      "avif": [
+        {
+          "w": 480,
+          "src": "/images/places/vrelo-bosne/2-480.d2e49074.avif"
+        },
+        {
+          "w": 800,
+          "src": "/images/places/vrelo-bosne/2-800.5eca6f2e.avif"
+        },
+        {
+          "w": 1200,
+          "src": "/images/places/vrelo-bosne/2-1200.276b5a84.avif"
+        },
+        {
+          "w": 1600,
+          "src": "/images/places/vrelo-bosne/2-1600.375eab35.avif"
+        }
+      ],
+      "webp": [
+        {
+          "w": 480,
+          "src": "/images/places/vrelo-bosne/2-480.809b0cde.webp"
+        },
+        {
+          "w": 800,
+          "src": "/images/places/vrelo-bosne/2-800.ad335639.webp"
+        },
+        {
+          "w": 1200,
+          "src": "/images/places/vrelo-bosne/2-1200.f06350d1.webp"
+        },
+        {
+          "w": 1600,
+          "src": "/images/places/vrelo-bosne/2-1600.4bee1fd4.webp"
+        }
+      ]
+    },
+    "preview": "data:image/webp;base64,UklGRowAAABXRUJQVlA4IIAAAAAQBACdASoUAA0APu1iqU2ppaOiMAgBMB2JZgC/OBbtKDdayqAaSV8GAAD+432HP2BCKO9d4FAeZCp6xbokCWiM5NRftUtoMR/Fwfx8xjk+FLowuIeR92DdzeZA1pePr1w9vw314HiWBbQo0EE3s6MqfBBFipy0FcNrDx284J0AAA=="
+  },
+  "vrelo-bosne/3": {
+    "width": 1920,
+    "height": 1082,
+    "files": {
+      "avif": [
+        {
+          "w": 480,
+          "src": "/images/places/vrelo-bosne/3-480.0eab7e8d.avif"
+        },
+        {
+          "w": 800,
+          "src": "/images/places/vrelo-bosne/3-800.c1597020.avif"
+        },
+        {
+          "w": 1200,
+          "src": "/images/places/vrelo-bosne/3-1200.0c88850a.avif"
+        },
+        {
+          "w": 1600,
+          "src": "/images/places/vrelo-bosne/3-1600.0f080a32.avif"
+        }
+      ],
+      "webp": [
+        {
+          "w": 480,
+          "src": "/images/places/vrelo-bosne/3-480.258d4a12.webp"
+        },
+        {
+          "w": 800,
+          "src": "/images/places/vrelo-bosne/3-800.cd8f5252.webp"
+        },
+        {
+          "w": 1200,
+          "src": "/images/places/vrelo-bosne/3-1200.7a8632bc.webp"
+        },
+        {
+          "w": 1600,
+          "src": "/images/places/vrelo-bosne/3-1600.ddf2377b.webp"
+        }
+      ]
+    },
+    "preview": "data:image/webp;base64,UklGRnIAAABXRUJQVlA4IGYAAADQAwCdASoUAAsAPu1iqk2ppaQiMAgBMB2JZgC06CKHfAFTh77TLAAA/ukeng7ZXIFfpwBzZDGxHvOOWcy/Er05Pm8MQ7bNXEh9r4XVXNIMUrwRj/g1r+8wERS+Oa5PgNL/k/oAAAA="
+  },
+  "vrelo-bosne/4": {
+    "width": 1920,
+    "height": 1280,
+    "files": {
+      "avif": [
+        {
+          "w": 480,
+          "src": "/images/places/vrelo-bosne/4-480.4d7278a1.avif"
+        },
+        {
+          "w": 800,
+          "src": "/images/places/vrelo-bosne/4-800.231a4927.avif"
+        },
+        {
+          "w": 1200,
+          "src": "/images/places/vrelo-bosne/4-1200.6014684d.avif"
+        },
+        {
+          "w": 1600,
+          "src": "/images/places/vrelo-bosne/4-1600.6f7f9d27.avif"
+        }
+      ],
+      "webp": [
+        {
+          "w": 480,
+          "src": "/images/places/vrelo-bosne/4-480.e49cff52.webp"
+        },
+        {
+          "w": 800,
+          "src": "/images/places/vrelo-bosne/4-800.c14518b1.webp"
+        },
+        {
+          "w": 1200,
+          "src": "/images/places/vrelo-bosne/4-1200.b2853aba.webp"
+        },
+        {
+          "w": 1600,
+          "src": "/images/places/vrelo-bosne/4-1600.b5c52b94.webp"
+        }
+      ]
+    },
+    "preview": "data:image/webp;base64,UklGRoQAAABXRUJQVlA4IHgAAADQAwCdASoUAA0APu1iqU2ppaOiMAgBMB2JbAC7ABoNPKIqQLaQsdAA/n0bw9pvSUDaEgRYQGdrttr8DJmnC12+saqbhTJLJKxlVoZM/lnNzD5nFKR4KVbcf5FekYJ8P9tUpNtRQXvMyqekWr22gNz0MDaVqYrNQAA="
+  }
+}

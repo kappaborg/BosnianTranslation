@@ -16,7 +16,8 @@ export interface Place {
   history: string[];
   significance: string[];
   visiting: { hours: string; fee: string; tips: string[] };
-  images: { src: string; alt: string }[];
+  /** Photos by their key in assets/places, e.g. "mostar/1". The first one is the lead photo. */
+  images: { photo: string; alt: string }[];
   lat: number;
   lng: number;
   /** Words a visitor will meet there: [Bosnian, English]. */
@@ -26,7 +27,7 @@ export interface Place {
 }
 
 const gallery = (id: string, alts: [string, string, string, string]) =>
-  alts.map((alt, i) => ({ src: `/images/tours/${id}/gallery/${i + 1}.jpg`, alt }));
+  alts.map((alt, i) => ({ photo: `${id}/${i + 1}`, alt }));
 
 export const places: Place[] = [
   {
@@ -55,11 +56,11 @@ export const places: Place[] = [
         "Visit the bridge museum in the Tara tower to see how the bridge was built and rebuilt.",
       ],
     },
-    // gallery/2.jpg in the old site's folder is a photo of another city, so it is left out.
+    // Photo 2 from the old site is of another city; it sits unused in assets/places/_unused.
     images: [
-      { src: "/images/tours/mostar/gallery/1.jpg", alt: "Stari Most lit up at night over the Neretva" },
-      { src: "/images/tours/mostar/gallery/3.jpg", alt: "Stari Most and its reflection in the river at dusk" },
-      { src: "/images/tours/mostar/gallery/4.jpg", alt: "Mostar's old town and bridge seen from above" },
+      { photo: "mostar/1", alt: "Stari Most lit up at night over the Neretva" },
+      { photo: "mostar/3", alt: "Stari Most and its reflection in the river at dusk" },
+      { photo: "mostar/4", alt: "Mostar's old town and bridge seen from above" },
     ],
     lat: 43.337,
     lng: 17.815,

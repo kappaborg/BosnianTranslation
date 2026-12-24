@@ -1,5 +1,5 @@
+import { PlacePhoto } from "@/components/place-photo";
 import { ArrowRight, BookOpenText, Languages, MessagesSquare, PencilLine, Printer, Puzzle, Repeat2, Table2 } from "lucide-react";
-import Image from "next/image";
 import Link from "next/link";
 import { ContinueButton } from "@/components/home/continue-card";
 import { SentenceMachine } from "@/components/home/sentence-machine";
@@ -192,16 +192,13 @@ export default function HomePage() {
             <Link
               key={place.id}
               href={`/explore/places/${place.id}`}
-              className={`group relative overflow-hidden rounded-2xl ${index === 0 ? "col-span-2 row-span-2 md:col-span-2" : ""}`}
+              className={`group relative block aspect-[3/2] overflow-hidden rounded-2xl bg-sunken ${index === 0 ? "col-span-2 row-span-2 md:aspect-auto" : ""}`}
             >
-              <Image
-                src={place.images[0].src}
+              <PlacePhoto
+                photo={place.images[0].photo}
                 alt={place.images[0].alt}
-                width={900}
-                height={600}
-                sizes={index === 0 ? "(min-width: 768px) 66vw, 100vw" : "(min-width: 768px) 33vw, 50vw"}
-                className={`w-full object-cover transition-transform duration-500 group-hover:scale-[1.03] ${index === 0 ? "aspect-[3/2] h-full" : "aspect-[3/2]"}`}
-                priority={index === 0}
+                sizes={index === 0 ? "(min-width: 1280px) 830px, (min-width: 768px) 66vw, 100vw" : "(min-width: 1280px) 400px, (min-width: 768px) 33vw, 50vw"}
+                className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
               />
               <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 to-transparent px-4 pb-3 pt-10 text-white">
                 <span lang="bs" className="bs block text-lg font-medium sm:text-xl">{place.bsName}</span>

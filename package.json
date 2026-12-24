@@ -11,7 +11,8 @@
     "start": "next start",
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
-    "check:content": "tsx scripts/check-content.mts"
+    "check:content": "tsx scripts/check-content.mts",
+    "images": "node scripts/build-images.mjs"
   },
   "dependencies": {
     "lucide-react": "^1.96.0",
@@ -26,6 +27,7 @@
     "@types/react-dom": "^19",
     "eslint": "^10",
     "eslint-config-next": "16.5.3",
+    "sharp": "^0.35.6",
     "tailwindcss": "4.3.3",
     "tsx": "^4.23.16",
     "typescript": "^5"

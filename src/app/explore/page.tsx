@@ -1,6 +1,6 @@
+import { PlacePhoto } from "@/components/place-photo";
 import { ArrowRight } from "lucide-react";
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { articles } from "@/content/culture";
 import { places } from "@/content/places";
@@ -24,16 +24,15 @@ export default function ExplorePage() {
       <section className="mt-12" aria-labelledby="places-h">
         <h2 id="places-h" className="text-2xl">Places</h2>
         <ul className="mt-5 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {places.map((place) => (
+          {places.map((place, index) => (
             <li key={place.id}>
               <Link href={`/explore/places/${place.id}`} className="panel group block h-full overflow-hidden hover:border-river">
-                <Image
-                  src={place.images[0].src}
+                <PlacePhoto
+                  photo={place.images[0].photo}
                   alt={place.images[0].alt}
-                  width={720}
-                  height={480}
-                  sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
-                  className="aspect-[3/2] w-full object-cover"
+                  sizes="(min-width: 1280px) 400px, (min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+                  priority={index < 3}
+                  className="aspect-[3/2] w-full bg-sunken object-cover"
                 />
                 <div className="p-5">
                   <p className="text-sm text-muted">{place.kind}, {place.town}</p>

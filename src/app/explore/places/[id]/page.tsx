@@ -1,8 +1,8 @@
+import { PlacePhoto } from "@/components/place-photo";
 import { Suspense } from "react";
 import { PageSkeleton } from "@/components/page-skeleton";
 import { Clock, MapPin, Ticket } from "lucide-react";
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Prose } from "@/components/markup";
@@ -51,9 +51,9 @@ async function Content({ params }: { params: Promise<{ id: string }> }) {
       </header>
 
       <div className="mt-8 grid gap-3 md:grid-cols-4 md:grid-rows-2">
-        <Image src={hero.src} alt={hero.alt} width={1400} height={900} priority sizes="(min-width: 768px) 60vw, 100vw" className="h-full max-h-[32rem] w-full rounded-2xl object-cover md:col-span-2 md:row-span-2 lg:col-span-3" />
+        <PlacePhoto photo={hero.photo} alt={hero.alt} priority sizes="(min-width: 1280px) 930px, (min-width: 1024px) 75vw, (min-width: 768px) 50vw, 100vw" className="h-full max-h-[32rem] w-full rounded-2xl object-cover md:col-span-2 md:row-span-2 lg:col-span-3" />
         {rest.slice(0, 2).map((image) => (
-          <Image key={image.src} src={image.src} alt={image.alt} width={700} height={470} sizes="(min-width: 768px) 25vw, 100vw" className="hidden h-full w-full rounded-2xl object-cover md:col-span-2 md:block lg:col-span-1" />
+          <PlacePhoto key={image.photo} photo={image.photo} alt={image.alt} sizes="(min-width: 1280px) 300px, (min-width: 1024px) 25vw, 50vw" className="hidden h-full w-full rounded-2xl object-cover md:col-span-2 md:block lg:col-span-1" />
         ))}
       </div>
 
@@ -117,13 +117,11 @@ async function Content({ params }: { params: Promise<{ id: string }> }) {
       {/* Photos not already shown beside the lead image. On small screens that is all of them. */}
       <div className="mt-12 grid gap-3 sm:grid-cols-2">
         {rest.map((image, i) => (
-          <Image
-            key={image.src}
-            src={image.src}
+          <PlacePhoto
+            key={image.photo}
+            photo={image.photo}
             alt={image.alt}
-            width={900}
-            height={600}
-            sizes="(min-width: 640px) 50vw, 100vw"
+            sizes="(min-width: 1280px) 620px, (min-width: 640px) 50vw, 100vw"
             className={`aspect-[3/2] w-full rounded-2xl object-cover ${i < 2 ? "md:hidden" : rest.length === 3 ? "sm:col-span-2 sm:aspect-[21/9]" : ""}`}
           />
         ))}

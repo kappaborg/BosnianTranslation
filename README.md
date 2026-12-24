@@ -39,6 +39,7 @@ npm run start          # serve the production build
 npm run lint           # ESLint
 npm run typecheck      # TypeScript
 npm run check:content  # validate every lesson, deck, dialogue and exercise
+npm run images         # rebuild the photo files after adding or replacing a photo
 ```
 
 No environment variables or accounts are needed.
@@ -63,8 +64,11 @@ src/
     drills.ts  generated exercises
     text.ts    answer checking
     site.ts    site name, address and navigation
+assets/
+  places/      original photos (not served; see "Photos" below)
 scripts/
   check-content.mts  content validator
+  build-images.mjs   turns the original photos into small cached files
 ```
 
 ## Adding or correcting content
@@ -80,6 +84,12 @@ Accepted answers use a small pattern syntax: `(optional)` words and `[one|other]
 Run `npm run check:content` after any change. It catches broken answer keys, bad markup and duplicate ids.
 
 The course teaches standard Bosnian in the ijekavian form (*mlijeko*, *gdje*, *šta*, *hljeb*, *kafa*, *sedmica*, *historija*). Corrections from native speakers and teachers are very welcome: please open an issue or a pull request.
+
+## Photos
+
+Original photos live in `assets/places/<place>/<number>.jpg` and are never served as they are. `npm run images` writes small AVIF and WebP versions in four widths to `public/images/places` and records them in `src/content/place-photos.json`. Pages show them with the `PlacePhoto` component, so each visitor downloads only the size their screen needs, and the files are cached for a year.
+
+To add or replace a photo: put the file in `assets/places/<place>/`, run `npm run images`, reference it in `src/content/places.ts` as `"<place>/<number>"`, and commit the generated files.
 
 ## Changing the name or address
 
